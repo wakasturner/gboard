@@ -139,3 +139,6 @@ local.properties
 *.apkm
 *.xapk
 *.apks
+
+# Python bytecode from scripts/recon
+__pycache__/
