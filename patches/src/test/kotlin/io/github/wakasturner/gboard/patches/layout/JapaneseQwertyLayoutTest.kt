@@ -99,6 +99,20 @@ class JapaneseQwertyLayoutTest {
     }
 
     @Test
+    fun `rows that start with a number row include are rebuilt the same way`() {
+        val withNumberRow = { text: String ->
+            xml(text.replaceFirst("<LinearLayout $NS>", "<LinearLayout $NS><include layout=\"@layout/number_row\"/>"))
+        }
+        val rows = withNumberRow(japaneseRowsXml)
+        val english = withNumberRow(englishRowsXml)
+
+        centerMiddleRow(rows.root, english.root, slots)
+
+        assertEquals("include", rows.root.children.first().tag)
+        assertEquals(english.root.rowWithSlot("@id/a").ids(), rows.root.rowWithSlot("@id/a").ids())
+    }
+
+    @Test
     fun `top and bottom rows are not changed`() {
         val rows = xml(japaneseRowsXml)
         val before = rows.root.children.map { it.ids() }

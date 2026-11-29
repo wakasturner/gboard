@@ -44,9 +44,10 @@ private fun XmlElement.replaceWithCopyOf(source: XmlElement): XmlElement {
 }
 
 /**
- * A wide English edge slot draws its keycap with a FrameLayout inside a wider touch area. The
- * keycap style is the English letter style plus `duplicateParentState`; this gives it the
- * Japanese letter style [letterStyle] instead, so a and l look like the other Japanese keys.
+ * A wide English edge slot draws its keycap with a FrameLayout inside a wider touch area, styled
+ * as the English letter keys plus `duplicateParentState`. This gives the keycap the style of the
+ * Japanese letter keys [letterStyle] instead, so a and l look like their Japanese neighbours even
+ * where the two keyboards style their keys differently (in 18.5.4, the number row layouts do).
  */
 private fun XmlElement.useKeycapStyle(letterStyle: String) {
     val frames = elements("FrameLayout").toList()
