@@ -11,8 +11,8 @@ With these patches:
   the same place on both keyboards.
 - `ー` is where the left Shift key was. It is Gboard's own `ー` key, so it types and converts
   exactly as before.
-- English and all other keyboards are not changed. Only the phone layout of Japanese QWERTY is;
-  the split keyboard and tablet layouts stay as they are.
+- English and all other keyboards are not changed. Only the phone layout of Japanese QWERTY is,
+  with or without the number row; the split keyboard and tablet layouts stay as they are.
 
 ### How to use these patches
 
@@ -38,29 +38,19 @@ The patch list is generated here by the first release.
 
 | Patch | Changes |
 |---|---|
-| Japanese QWERTY ー to Shift Position | Two resource files used only by the Japanese QWERTY keyboard: its phone grid gets its own copy of the letter rows with the middle row built like English, and its key bindings put the `ー` key on the Shift slot in phone mode. Files shared with other keyboards are only read, never written. |
+| Japanese QWERTY ー to Shift Position | Three resource files used only by the Japanese QWERTY keyboard. Its two phone grids, without and with the number row, get their own copies of the letter rows, with the middle row built like English. Its key bindings put the `ー` key on the Shift slot in phone mode. Files shared with other keyboards are only read, never written. |
 | Package Rename | The package name and the 15 manifest values derived from it (provider authorities, permissions, a deep link host), and the app name. Lets the patched app install next to the official Gboard. |
 | *(always included)* | Gboard refuses to start when it is not signed by Google. Every patched APK is re-signed, so the result of that one startup check is forced to pass. The signature check itself is not changed. |
 
 ## 🛠️ Building locally
 
-Building needs JDK 21 and a GitHub token that can read packages, because Morphe's Gradle plugin is
-published on GitHub Packages. With the [GitHub CLI](https://cli.github.com):
+See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setting up a machine, building and testing the
+patches, checking that nothing but the Japanese keyboard changed, and updating them to a new
+Gboard version. In short, with JDK 21 and the [GitHub CLI](https://cli.github.com):
 
 ```sh
-gh auth refresh --scopes read:packages
 GITHUB_ACTOR=$(gh api user --jq .login) GITHUB_TOKEN=$(gh auth token) ./gradlew test buildAndroid
 ```
-
-The patch bundle is written to `patches/build/libs/patches-*.mpp`. Apply it with
-[Morphe Desktop](https://github.com/MorpheApp/morphe-desktop):
-
-```sh
-java -jar morphe-desktop-*-all.jar patch -p patches/build/libs/patches-*.mpp gboard.apk
-```
-
-Releases are made by GitHub Actions with semantic-release: `feat:` and `fix:` commits on `dev`
-publish a pre-release, and merging `dev` into `main` publishes a release.
 
 ## 📜 License
 
